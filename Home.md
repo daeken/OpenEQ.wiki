@@ -1,4 +1,4 @@
 # File Format Documentation
 
-- [[S3d]]
+- [[S3D and EQG|S3d]]
 - [[Wld]]
