@@ -1,8 +1,14 @@
 The OES (OpenEQ Standard Format) is designed to encompass every feature of the legacy EverQuest file formats, while greatly simplifying loading and rendering.
 
+# Note on datatypes
+
+Values in all little endian.  Strings are represented with a 32-bit unsigned length, followed by that number of UTF-8 bytes.
+
 # Overall structure
 
-OES is set up as a tree of atoms, each one having the structure:
+OES files are contained within a compressed archive (PKZip by default), with the initial OES file being named `main.oes`.  Other OES files, textures, and more might be present in the archive.
+
+The OES file itself is set up as a tree of atoms, each one having the structure:
 
 - byte[4] typecode -- This is the type of atom
 - u32 id -- Atom ID (**must** be unique per file)
@@ -14,9 +20,11 @@ OES is set up as a tree of atoms, each one having the structure:
 
 # Types of atoms
 
-N.B. If the typecode listed here is <4 bytes, it is padded with spaces (0x20).
+N.B. If the typecode listed here is <4 bytes, it is padded with spaces (0x20) at the end.  E.g. `"imp"` becomes `"imp "`.
 
+- imp -- Import
 - mat -- Material
+- fx -- Effect
 - tex -- Texture
 - zone -- Zone
 - regn -- Region
@@ -28,3 +36,36 @@ N.B. If the typecode listed here is <4 bytes, it is padded with spaces (0x20).
 - amsh -- Animated mesh
 - smsh -- Skeletal mesh
 - anim -- Skeletal animation
+
+# Import
+
+This loads an OES file from the current archive, replacing the import node with the nodes from the referenced file.
+
+- string filename -- Filename of OES file to import, including extension
+
+# Material
+
+Represents a single material, which may be made up of zero or one effect and zero or more textures.  If no effect is present, default rendering will occur.
+
+- bool alphaMask -- Discards fragment if alpha < 0.5
+- bool transparent -- Is transparent (forward rendered, sorted back-to-front)
+- bool emissive -- Is emissive (not affected by lighting)
+
+# Effect
+
+Represents an effect, in the form of a single fragment shader.
+
+- string name -- Name of an effect (pre-built into engine/OpenEQ)
+
+# Texture
+
+Represents a texture, loaded by file from the current archive.
+
+- string filename -- Filename of the texture to load
+
+
+
+
+
+
+
