@@ -2,7 +2,7 @@ The OES (OpenEQ Standard Format) is designed to encompass every feature of the l
 
 # Note on datatypes
 
-Values in all little endian.  Strings are represented with a 32-bit unsigned length, followed by that number of UTF-8 bytes.  Bools are 32-bit, where 0 is false and anything else is true.
+Values in all little endian.  Strings are represented with a 32-bit unsigned length, followed by that number of UTF-8 bytes.  Bools are 32-bit, where 0 is false and anything else is true.  Floats are 32-bit, vector types are floats.
 
 # Overall structure
 
@@ -85,8 +85,39 @@ Represents a region of the zone, by a set of bounding planes, where the interior
 - ZoneLine = 3
 - PvP = 4
 
+# Object
 
+TODO
 
+# Object Instance
 
+TODO
 
+# Light
 
+Represents a point light.
+
+- vec3 position -- Position of the light
+- vec3 color -- Light color
+- float radius -- Light radius
+- float attenuation -- Attenuation of light (TODO: Define properly)
+
+# Skin
+
+TODO
+
+# Static Mesh
+
+TODO
+
+# Animated Mesh
+
+TODO
+
+# Skeletal Mesh
+
+TODO
+
+# Skeletal Animation
+
+TODO
