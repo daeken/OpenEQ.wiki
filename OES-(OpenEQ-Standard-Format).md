@@ -2,7 +2,7 @@ The OES (OpenEQ Standard Format) is designed to encompass every feature of the l
 
 # Note on datatypes
 
-Values in all little endian.  Strings are represented with a 32-bit unsigned length, followed by that number of UTF-8 bytes.
+Values in all little endian.  Strings are represented with a 32-bit unsigned length, followed by that number of UTF-8 bytes.  Bools are 32-bit, where 0 is false and anything else is true.
 
 # Overall structure
 
@@ -63,6 +63,27 @@ Represents a texture, loaded by file from the current archive.
 
 - string filename -- Filename of the texture to load
 
+# Zone
+
+TODO
+
+# Region
+
+Represents a region of the zone, by a set of bounding planes, where the interior of the region is defined by being on the positive side of all planes.
+
+- u32 planeCount -- Number of bounding planes
+- vec4[planeCount] planes -- Bounding planes
+- vec3 ambientColor -- Ambient color for the zone
+- RegionFlag regionFlag -- Flag for the region
+- string targetZone -- If region is a zoneline, this contains the destination zone name, otherwise empty
+
+## RegionFlag enum
+
+- None = 0
+- Water = 1
+- Lava = 2
+- ZoneLine = 3
+- PvP = 4
 
 
 
