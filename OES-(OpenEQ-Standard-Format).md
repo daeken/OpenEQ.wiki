@@ -108,11 +108,22 @@ TODO
 
 # Static Mesh
 
-TODO
+Represents a single static, indexed mesh.
+
+- u32 indexCount -- Number of indices in the index buffer
+- u32 vertexCount -- Number of vertices in the vertex buffer
+- uint[indexCount] indexBuffer -- Indices for mesh
+- float[vertexCount * 8] vertexBuffer -- Interleaved vertex position (vec3), normal (vec3), and UV texture coords (vec2)
 
 # Animated Mesh
 
-TODO
+Represents a single animated, indexed mesh.
+
+- u32 indexCount -- Number of indices in the index buffer
+- u32 vertexCount -- Number of vertices in the vertex buffer
+- u32 frameCount -- Number of frames
+- uint[indexCount] indexBuffer -- Indices for mesh
+- float[frameCount][vertexCount * 8] vertexBuffers -- Each frame is a vertex buffer containing interleaved vertex position (vec3), normal (vec3), and UV texture coords (vec2)
 
 # Skeletal Mesh
 
