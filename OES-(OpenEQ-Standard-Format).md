@@ -22,12 +22,14 @@ The OES file itself is set up as a tree of atoms, each one having the structure:
 
 N.B. If the typecode listed here is <4 bytes, it is padded with spaces (0x20) at the end.  E.g. `"imp"` becomes `"imp "`.
 
+- ref -- Atom reference
 - imp -- Import
 - mat -- Material
 - fx -- Effect
 - tex -- Texture
 - zone -- Zone
 - regn -- Region
+- char -- Character model
 - obj -- Object
 - inst -- Object instance
 - lit -- Light
@@ -36,6 +38,12 @@ N.B. If the typecode listed here is <4 bytes, it is padded with spaces (0x20) at
 - amsh -- Animated mesh
 - smsh -- Skeletal mesh
 - anim -- Skeletal animation
+
+# Atom Reference
+
+This references an atom, replacing the reference node with the atom it references.
+
+- u32 id -- Atom ID to reference
 
 # Import
 
@@ -85,6 +93,8 @@ Represents a region of the zone, by a set of bounding planes, where the interior
 - ZoneLine = 3
 - PvP = 4
 
+# Character Model
+
 # Object
 
 TODO
@@ -104,7 +114,7 @@ Represents a point light.
 
 # Skin
 
-TODO
+Maps materials to meshes.  This node must be placed alongside mesh nodes, which will automatically be mapped to the materials present inside the skin atom.
 
 # Static Mesh
 
