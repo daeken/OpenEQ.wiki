@@ -73,7 +73,11 @@ Represents a texture, loaded by file from the current archive.
 
 # Zone
 
-TODO
+Represents a single zone instance.  Must contain **one** skin.
+
+- string name -- Name of the zone
+
+Children: Regions, meshes, object instances, lights, exactly **one** skin
 
 # Region
 
@@ -95,13 +99,23 @@ Represents a region of the zone, by a set of bounding planes, where the interior
 
 # Character Model
 
+TODO
+
 # Object
 
-TODO
+Represents a placeable object, containing some number of meshes and at least one skin.
+
+- string name -- Optional name of the object
 
 # Object Instance
 
-TODO
+Represents a single object instance.
+
+- u32 id -- ID of Object node
+- string skinName -- Name of object skin, or empty if default
+- vec3 position -- Position of object
+- vec3 scale -- Scale of object
+- vec4 rotation -- Quaternion describing rotation of object
 
 # Light
 
@@ -115,6 +129,8 @@ Represents a point light.
 # Skin
 
 Maps materials to meshes.  This node must be placed alongside mesh nodes, which will automatically be mapped to the materials present inside the skin atom.
+
+- string name -- Name of the skin, or empty if default
 
 # Static Mesh
 
