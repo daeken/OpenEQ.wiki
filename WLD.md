@@ -68,6 +68,20 @@ Refers to an 0x04 fragment.
 
 - u32 unknown -- Always seems to be 0x50
 
+## 0x15 -- Placeable Object Location -- Reference
+
+Refers to a placable object by name. (TODO: Explain `ACTORDEF` asshattery.)  This fragment can also be used for something related to zones, but that can be ignored.
+
+- u32 flags -- Typically `0x32E` in object files
+- u32 unknown -- Typically zero
+- vec3 position -- Object's position
+- vec3 rotation -- Rotation around various axes, in reverse (ZYX) order.  It's scaled as `degrees * (512 / 360)`
+- float unknown -- Typically zero
+- float unknown -- Typically zero
+- vec3 scale -- Reverse order.  If Z (first field) is zero, set scale to one (TODO: Fix this, because there's some oddity here)
+- i32 colorReference -- Refers to an 0x33 fragment
+- u32 unknown -- Typically zero.  Only exists if colorReference points to a fragment
+
 ## 0x30 -- Texture
 
 Represents a texture.  It's a reference, but the reference is at the end.
