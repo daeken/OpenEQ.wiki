@@ -53,9 +53,9 @@ This references one or more texture files.  All known examples contain only one 
 This is a single texture set instance.  It can reference one 0x03 fragment for a static texture or multiple 0x03 fragments for an animated texture.
 
 - u32 flags -- Texture flags
-    - Bit 2 -- If set, this is an animated texture and the `frameTime` field exists
-    - Bit 3 -- Unknown, usually set.  If set, `unknown` field exists
+    - Bit 2 -- Unknown, usually set.  If set, `unknown` field exists
+    - Bit 3 -- If set, this is an animated texture and the `frameTime` field exists
 - u32 referenceCount -- Number of texture references.  Should be 1 if not animated, and >1 if animated
-- u32 frameTime -- Time in milliseconds per frame of animation (**only exists if bit 2 of `flags` is set**)
-- u32 unknown -- Unknown (**only exists if bit 3 of `flags` is set**)
+- u32 unknown -- Unknown (**only exists if bit 2 of `flags` is set**)
+- u32 frameTime -- Time in milliseconds per frame of animation (**only exists if bit 3 of `flags` is set**)
 - i32[referenceCount] references -- References to 0x03 fragments
