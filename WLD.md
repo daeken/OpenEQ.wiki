@@ -27,3 +27,19 @@ Each fragment has a common header:
 - u32 size -- Size of the fragment in bytes, including any padding (all fragments are padded to be a multiple of 4 bytes) but not counting the `size` and `type` fields.  That is, it's the entire length of the fragment minus 8
 - u32 type -- Type of the fragment
 - i32 nameReference -- If negative, this is the negative index of the fragment's name in the string hash
+
+Reference fragments (this depends on the type of fragment) have an additional feature following their normal header: an i32 reference.  If negative, this is a name reference.  If positive, this references another fragment by their order present in the file (zero indexed).
+
+# Fragment Types
+
+## 0x03 -- Texture Bitmap Names
+
+This references one or more texture files.  All known examples contain only one entry.
+
+- u32 fileCount -- Number of texture files
+- FileName[fileCount] filenames -- Texture names
+
+### FileName struct
+
+- u16 nameLength -- Length of the name in bytes (including null terminator)
+- byte[nameLength] encodedName -- Name of texture, encoded as String Hash above
