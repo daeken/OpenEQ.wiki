@@ -86,3 +86,11 @@ Represents a texture.  It's a reference, but the reference is at the end.
 - float unknown -- Usually 0 for transparent textures, 0.75 for others
 - datapair pair -- Typically 0 for both fields (**only exists if bit 1 of `existenceFlags` is set**)
 - i32 reference -- Refers to an 0x05 fragment
+
+## 0x31 -- Texture List
+
+Contains a list of 0x30 texture references.  Typically for zones this will be a list of all the textures used in the zone.  For placeable objects, it'll only be a list of the textures used for that object.
+
+- u32 flags -- Must be zero
+- u32 referenceCount -- Number of textures
+- i32[referenceCount] references -- References to 0x30 fragments
