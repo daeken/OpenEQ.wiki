@@ -59,3 +59,9 @@ This is a single texture set instance.  It can reference one 0x03 fragment for a
 - u32 unknown -- Unknown (**only exists if bit 2 of `flags` is set**)
 - u32 frameTime -- Time in milliseconds per frame of animation (**only exists if bit 3 of `flags` is set**)
 - i32[referenceCount] references -- References to 0x03 fragments
+
+## 0x05 -- Texture Bitmap Info Reference -- Reference
+
+Refers to an 0x04 fragment.
+
+- u32 unknown -- Always seems to be 0x50
