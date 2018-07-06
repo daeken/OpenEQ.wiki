@@ -18,6 +18,8 @@ WLD files are composed of a header, a string hash, and an array of fragments.
 
 This contains a set of null-terminated strings, starting with an empty string (hence, just a null byte).  It is, however, XOR-encoded with this repeating "key": `0x95, 0x3A, 0xC5, 0x2A, 0x95, 0x7A, 0x95, 0x6A`
 
+**Note**: After reading the string hash, ensure that the file pointer is 4-byte aligned prior to reading any fragments.
+
 # Fragment
 
 Each fragment has a common header:
