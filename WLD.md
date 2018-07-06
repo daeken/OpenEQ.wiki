@@ -68,9 +68,9 @@ Refers to an 0x04 fragment.
 
 - u32 unknown -- Always seems to be 0x50
 
-## 0x30 -- Texture -- Reference
+## 0x30 -- Texture
 
-Refers to an 0x05 fragment.  Represents a texture.
+Represents a texture.  It's a reference, but the reference is at the end.
 
 - u32 existenceFlags -- Semi-unknown flags
     - Bit 1 -- If set to 1, `pair` field exists
@@ -85,3 +85,4 @@ Refers to an 0x05 fragment.  Represents a texture.
 - float unknown -- Usually 0
 - float unknown -- Usually 0 for transparent textures, 0.75 for others
 - datapair pair -- Typically 0 for both fields (**only exists if bit 1 of `existenceFlags` is set**)
+- i32 reference -- Refers to an 0x05 fragment
