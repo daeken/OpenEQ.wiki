@@ -4,6 +4,8 @@ WLD is the original EverQuest zone, object, light, etc format.  Most of this dat
 
 Bit numbers are zero indexed, with 0 being the least significant bit.
 
+Datapair type is a u32 followed by a float.
+
 # Overall Structure
 
 WLD files are composed of a header, a string hash, and an array of fragments.
@@ -65,3 +67,21 @@ This is a single texture set instance.  It can reference one 0x03 fragment for a
 Refers to an 0x04 fragment.
 
 - u32 unknown -- Always seems to be 0x50
+
+## 0x30 -- Texture -- Reference
+
+Refers to an 0x05 fragment.  Represents a texture.
+
+- u32 existenceFlags -- Semi-unknown flags
+    - Bit 1 -- If set to 1, `pair` field exists
+- u32 textureFlags -- (Highly redundant) Actual flags for the texture
+    - Bit 0 -- If set to 1, texture is not transparent
+    - Bit 1 -- If set to 1, texture is masked
+    - Bit 2 -- If set to 1, texture is translucent but not masked
+    - Bit 3 -- If set to 1, texture is masked and translucent
+    - Bit 4 -- If set to 1, texture is masked but not translucent
+    - Bit 31 -- If set to 1, texture is not transparent
+- u32 unknown -- Might be RGB specular color? Typically `0x004E4E4E`, sometimes `0x00B2B2B2`
+- float unknown -- Usually 0
+- float unknown -- Usually 0 for transparent textures, 0.75 for others
+- datapair pair -- Typically 0 for both fields (**only exists if bit 1 of `existenceFlags` is set**)
