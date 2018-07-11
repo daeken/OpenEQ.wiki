@@ -64,6 +64,25 @@ Represents a single material, which may be made up of zero or one effect and zer
 Represents an effect, in the form of a single fragment shader.
 
 - string name -- Name of an effect (pre-built into engine/OpenEQ)
+- u32 paramCount -- Number of parameters
+- EffectParam[paramCount] params -- Effect parameters
+
+## EffectParam struct
+
+- EffectParamType type -- Parameter type
+- string name -- Parameter name
+- T value -- Parameter value, of the type indicated by `type`
+
+## EffectParamType enum
+
+- U32 -- 0
+- Float -- 1
+- Vec2 -- 2
+- Vec3 -- 3
+- Vec4 -- 4
+- Mat3x3 -- 9
+- Mat4x4 -- 16
+- String -- 64
 
 # Texture
 
