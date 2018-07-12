@@ -155,6 +155,7 @@ Maps materials to meshes.  This node must be placed alongside mesh nodes, which 
 
 Represents a single static, indexed mesh.
 
+- bool collidable -- Indicates if the mesh should be used for collisions
 - u32 indexCount -- Number of indices in the index buffer
 - u32 vertexCount -- Number of vertices in the vertex buffer
 - uint[indexCount] indexBuffer -- Indices for mesh
@@ -164,6 +165,7 @@ Represents a single static, indexed mesh.
 
 Represents a single animated, indexed mesh.
 
+- bool collidable -- Indicates if the mesh should be used for collisions
 - u32 indexCount -- Number of indices in the index buffer
 - u32 vertexCount -- Number of vertices in the vertex buffer
 - u32 frameCount -- Number of frames
