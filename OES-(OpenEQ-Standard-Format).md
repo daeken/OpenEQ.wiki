@@ -69,8 +69,8 @@ Represents an effect, in the form of a single fragment shader.
 
 ## EffectParam struct
 
-- EffectParamType type -- Parameter type
 - string name -- Parameter name
+- EffectParamType type -- Parameter type
 - T value -- Parameter value, of the type indicated by `type`
 
 ## EffectParamType enum
