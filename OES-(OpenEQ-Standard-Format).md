@@ -80,7 +80,6 @@ Represents an effect, in the form of a single fragment shader.
 - Vec2 -- 2
 - Vec3 -- 3
 - Vec4 -- 4
-- Mat3x3 -- 9
 - Mat4x4 -- 16
 - String -- 64
 
