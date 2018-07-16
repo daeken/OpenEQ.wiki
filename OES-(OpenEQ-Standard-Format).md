@@ -22,6 +22,7 @@ The OES file itself is set up as a tree of atoms, each one having the structure:
 
 N.B. If the typecode listed here is <4 bytes, it is padded with spaces (0x20) at the end.  E.g. `"imp"` becomes `"imp "`.
 
+- root -- Root node
 - ref -- Atom reference
 - imp -- Import
 - mat -- Material
@@ -38,6 +39,10 @@ N.B. If the typecode listed here is <4 bytes, it is padded with spaces (0x20) at
 - amsh -- Animated mesh
 - smsh -- Skeletal mesh
 - anim -- Skeletal animation
+
+# Root Node
+
+Simple container for cases where you want to have multiple top-level atoms for an OES file, e.g. a collection of character models.
 
 # Atom Reference
 
