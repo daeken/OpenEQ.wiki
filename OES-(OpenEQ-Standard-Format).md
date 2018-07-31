@@ -188,7 +188,8 @@ Represents a single animated, indexed mesh.  Must contain at least one animation
 
 # Animation Buffer
 
-Represents a set of vertex buffers for an animated mesh.  The `vertexCount` property comes from the animated mesh with which it is associated.
+Represents a set of vertex buffers for an animated mesh.
 
 - u32 frameCount -- Number of frames (**must** be > 0)
+- u32 vertexCount -- Number of vertices (**must** match the animated mesh with which this buffer is associated)
 - float[frameCount][vertexCount * 8] vertexBuffers -- Each frame is a vertex buffer containing interleaved vertex position (vec3), normal (vec3), and UV texture coords (vec2)
