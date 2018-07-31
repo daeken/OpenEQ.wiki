@@ -36,9 +36,9 @@ N.B. If the typecode listed here is <4 bytes, it is padded with spaces (0x20) at
 - lit -- Light
 - skin -- Skin
 - mesh -- Static mesh
+- aset -- Animation set
 - amsh -- Animated mesh
-- smsh -- Skeletal mesh
-- anim -- Skeletal animation
+- abuf -- Animation buffer
 
 # Root Node
 
@@ -183,6 +183,7 @@ Represents a single animated, indexed mesh.  Must contain at least one animation
 - bool collidable -- Indicates if the mesh should be used for collisions
 - u32 indexCount -- Number of indices in the index buffer
 - u32 vertexCount -- Number of vertices in the vertex buffer
+- float speed -- Frames per second for animation.  This is ignored if animation sets are in use.
 - uint[indexCount] indexBuffer -- Indices for mesh
 
 # Animation Buffer
