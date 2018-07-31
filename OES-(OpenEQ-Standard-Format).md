@@ -122,7 +122,11 @@ Represents a region of the zone, by a set of bounding planes, where the interior
 
 # Character Model
 
-TODO
+Represents a character model, containing some number of meshes, at least one animation set, and at least one skin.
+
+The order of animated meshes in the object must match the order of the corresponding animation buffers in the animation sets.
+
+- string name -- Optional name of the character model
 
 # Object
 
@@ -165,21 +169,25 @@ Represents a single static, indexed mesh.
 - uint[indexCount] indexBuffer -- Indices for mesh
 - float[vertexCount * 8] vertexBuffer -- Interleaved vertex position (vec3), normal (vec3), and UV texture coords (vec2)
 
+# Animation Set
+
+Represents one named animation.  Must be contained within a character model node.  Must contain one animation buffer per animated mesh associated with the character.
+
+- string name -- Name of the animation
+- float speed -- Frames per second
+
 # Animated Mesh
 
-Represents a single animated, indexed mesh.
+Represents a single animated, indexed mesh.  Must contain at least one animation buffer; the first will be used as the default pose for the mesh.
 
 - bool collidable -- Indicates if the mesh should be used for collisions
 - u32 indexCount -- Number of indices in the index buffer
 - u32 vertexCount -- Number of vertices in the vertex buffer
-- u32 frameCount -- Number of frames
 - uint[indexCount] indexBuffer -- Indices for mesh
+
+# Animation Buffer
+
+Represents a set of vertex buffers for an animated mesh.  The `vertexCount` property comes from the animated mesh with which it is associated.
+
+- u32 frameCount -- Number of frames (**must** be > 0)
 - float[frameCount][vertexCount * 8] vertexBuffers -- Each frame is a vertex buffer containing interleaved vertex position (vec3), normal (vec3), and UV texture coords (vec2)
-
-# Skeletal Mesh
-
-TODO
-
-# Skeletal Animation
-
-TODO
